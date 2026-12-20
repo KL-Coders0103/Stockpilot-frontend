@@ -28,19 +28,19 @@ As a user, I want to update my own profile.
 
 ### US-AUTH-04 — Portal principal authentication
 
-As a supplier or customer, I want to authenticate into my portal so that I can view my own data.
+As a supplier, I want to authenticate into my portal so that I can view my own data.
 
-- Supplier and customer tokens are issued with their own audience and are rejected on business-member endpoints.
+- Supplier tokens are issued with their own audience and are rejected on business-member endpoints.
 - Business-member tokens are rejected on portal endpoints.
 - Revoking portal access immediately invalidates active sessions.
-- Password recovery and reset flows exist for both portal principal types.
+- Password recovery and reset flows exist for the supplier portal.
 
 ### US-BIZ-01 — Create business
 
 As an owner, I want to create a business so that my operations are tenant-scoped.
 
 - A valid business is created and the owner receives active membership.
-- The business records default currency and reporting currency.
+- The business records default currency.
 - A user cannot access the business by supplying an arbitrary business ID.
 
 ### US-BR-01 — Manage branches
@@ -71,7 +71,6 @@ As an authorized user, I want to create, view, update and archive products.
 - Required product fields are validated.
 - SKU is unique within a business.
 - Barcode, when provided, is unique within a business.
-- HSN code is validated when GST is enabled.
 - Archived products cannot be selected for new sales unless a documented policy allows it.
 
 ### US-PROD-02 — View product context
@@ -159,7 +158,7 @@ As an authorized user, I want to view a specific stock movement.
 As an owner/manager, I want an inventory valuation report.
 
 - Valuation uses the documented cost method (weighted average).
-- Report is tenant-scoped and respects reporting currency.
+- Report is tenant-scoped.
 
 ### US-BATCH-01 — Track expiry
 
@@ -187,7 +186,7 @@ As a manager, I want to manage supplier profiles and contacts.
 
 As a manager, I want to order products from a supplier.
 
-- Draft order contains supplier and product lines with currency.
+- Draft order contains supplier and product lines.
 - Draft can be edited.
 - Only valid draft can be submitted.
 
@@ -234,7 +233,7 @@ As a cashier, I want to record payment and issue an invoice.
 - A failure rolls back all related records.
 - Repeated idempotency key does not create a duplicate sale.
 - Two concurrent cashiers cannot sell the same final unit.
-- Currency and FX rate are recorded on the sale and its items.
+- Customer can be associated with the sale (optional).
 
 ### US-SALE-03 — Review sales and payments
 
@@ -250,7 +249,7 @@ As a cashier, I want to accept online payment for a sale.
 
 - Initiating a gateway payment returns a payment intent to the client, not a confirmation.
 - The sale transitions to paid only after a verified provider webhook.
-- Duplicate webhooks are ignored via idempotency on `(provider, provider_event_id)`.
+- Duplicate webhooks are ignored via idempotency on (provider, provider_event_id).
 - Refunds create new payment transactions; existing rows are not mutated.
 
 ### US-RET-01 — Sales return
@@ -260,43 +259,18 @@ As an authorized user, I want to record a return against an original sale.
 - Return references original sale and items.
 - Returned quantities cannot exceed the eligible sold quantity, subject to approved prior-return rules.
 - Stock disposition is explicit (restock, damaged/quarantine, etc.) before inventory is changed.
-- Loyalty accrual for the returned items is reversed in the same transaction.
 - Sales returns can be listed, viewed and submitted.
 
-## F. Customers and loyalty
+## F. Customers
 
 ### US-CUST-01 — Maintain customers
 
 As an authorized user, I want to manage customer records.
 
 - Customer data is business-scoped.
-- Customers can be invited to the customer portal and access can be revoked.
+- Customer records support search by name or phone.
 - Customer-wise purchase history is visible to authorized roles.
-
-### US-LOY-01 — Configure loyalty program
-
-As an owner, I want to configure the loyalty program.
-
-- Earn rate, redeem rate, expiry and minimum redemption are configured per business.
-- Configuration changes are audit-logged.
-
-### US-LOY-02 — Accrue and redeem points
-
-As a cashier or customer, I want to accrue and redeem loyalty points.
-
-- Accrual happens inside the sale transaction.
-- Redemption is validated server-side against the customer's balance and program rules.
-- Redemption and accrual are idempotent per sale.
-- Points are recorded in an immutable ledger.
-- Loyalty transaction history is visible to authorized roles and the customer.
-
-### US-LOY-03 — Expire points
-
-As the system, I want to expire points per program rules.
-
-- Expiry runs in a scheduled job.
-- Expired points are recorded as negative ledger entries, never deleted.
-- Customer sees the expiry event in their history.
+- Customer records are created/updated via the business portal; there is no customer portal or customer login.
 
 ## G. Expenses, alerts and analytics
 
@@ -304,7 +278,7 @@ As the system, I want to expire points per program rules.
 
 As an owner/manager, I want to create, view, update and archive expenses.
 
-- Amount, currency and category are validated.
+- Amount and category are validated.
 - Expense list is business-scoped and permission-controlled.
 
 ### US-NOTIF-01 — Receive alerts
@@ -319,7 +293,7 @@ As an authorized user, I want to see low-stock, expiry and purchase alerts.
 
 As a user, I want to configure my notification preferences.
 
-- Preferences are stored per `(business_id, user_id)`.
+- Preferences are stored per (business_id, user_id).
 - Preferences control which alert types reach the user.
 
 ### US-AN-01 — Review dashboard
@@ -328,7 +302,6 @@ As an owner, I want a dashboard that reflects committed sales and receiving oper
 
 - Totals use defined date/time and branch filters.
 - Figures reconcile with underlying sales, payments, expenses and inventory records.
-- Foreign-currency totals show both transaction and reporting currency.
 
 ### US-AN-02 — Review product performance
 
@@ -344,12 +317,11 @@ As an owner/manager, I want to view reorder recommendations and inventory risk d
 - Detail views explain the underlying inputs (velocity, lead time, safety stock, expiry proximity).
 - Recommendations are labelled as estimates.
 
-### US-AN-04 — Review branch, expense and loyalty analytics
+### US-AN-04 — Review branch, expense and product analytics
 
-As an owner/manager, I want branch-wise analytics, expense analysis, product performance reports and loyalty performance.
+As an owner/manager, I want branch-wise analytics, expense analysis and product performance reports.
 
 - Each report is tenant-scoped and permission-controlled.
-- Super Admin sees subscription billing health analytics at the platform scope.
 
 ## H. Audit
 
@@ -360,108 +332,15 @@ As an owner, I want to trace important actions.
 - Audit entry records actor, timestamp, entity type and action details.
 - Users can see only permitted audit records.
 - Audit log detail for a specific record is available to authorized roles.
-- Payment, billing, GST, portal and AI actions are audit-logged.
+- Payment and portal actions are audit-logged.
 
-## I. Subscription and automated billing
-
-### US-SUB-01 — Manage plans and subscriptions
-
-As Super Admin, I want to create, view and manage subscription plans and subscriptions.
-
-- Plan, business, status, billing cycle and current period are recorded.
-- Plan details are viewable.
-- Subscriptions can be cancelled with the documented policy.
-
-### US-SUB-02 — Recurring billing
-
-As the system, I want to generate recurring subscription invoices.
-
-- Invoices are generated on the billing cycle, idempotent per `(business_id, billing_period)`.
-- Plan changes are prorated per policy; proration lines are invoice lines.
-- Subscription invoices are payable via the same gateway as sales.
-
-### US-SUB-03 — Dunning
-
-As the system, I want to retry failed charges and notify the business.
-
-- Failed charges transition subscription state and schedule retries with backoff.
-- Dunning attempts and outcomes are recorded.
-- Notifications respect business contact preferences.
-
-## J. GST and tax
-
-### US-GST-01 — Configure GST
-
-As an owner, I want to configure GSTIN, HSN codes and tax rates.
-
-- GSTIN is validated against a controlled schema.
-- HSN codes are validated on products used in GST-relevant sales.
-- Tax rate changes do not retroactively alter posted sales.
-
-### US-GST-02 — Generate e-invoice
-
-As the system, I want to generate e-invoices for eligible sales.
-
-- IRN generation is idempotent per `sale_id`.
-- A sale cannot have two IRNs.
-- The IRN and ack number are stored immutably.
-- Regeneration attempts are rejected.
-
-### US-GST-03 — Review GST returns
-
-As an owner, I want to review GSTR-1 and GSTR-3B data for a period and file returns.
-
-- Data is derived from immutable invoice records.
-- Period boundaries and inclusive/exclusive policies are documented.
-- Filing via the configured integration is supported.
-- Filing status for the period is visible.
-
-## K. Currency and multi-currency
-
-### US-CUR-01 — Transact in foreign currency
-
-As a cashier, I want to record a foreign-currency sale.
-
-- The transaction currency and FX rate are stored on the sale and its items.
-- Reporting-currency values are computed from stored rates.
-- Payment with a mismatched currency is rejected.
-
-### US-CUR-02 — Review FX rates and convert
-
-As an owner, I want to review FX rate history and preview conversions.
-
-- FX rate history is append-only; historical rates are immutable.
-- Rate lookups and reporting conversions use the stored rates.
-- Conversion preview endpoint is available.
-- FX rate writes are restricted to Super Admin.
-
-## L. Accounting integrations
-
-### US-ACC-01 — Configure accounting integration
-
-As an owner or Super Admin, I want to configure and view an accounting integration.
-
-- Provider credentials are stored in the secrets store; the database stores only a reference.
-- Chart-of-accounts mapping is configuration data, not code.
-- Connection test reports status without exposing credentials.
-- Integration detail view is available.
-
-### US-ACC-02 — Export accounting journals
-
-As the system, I want to export sales, purchases, payments and expenses to the accounting provider.
-
-- Export is idempotent per `(business_id, entity_type, entity_id)`.
-- Failures are tracked and retried with backoff.
-- Export history is auditable.
-- Failed exports can be retried manually by authorized users.
-
-## M. Supplier portal
+## I. Supplier portal
 
 ### US-SUPP-01 — View assigned purchase orders
 
 As a supplier, I want to view purchase orders assigned to me.
 
-- Supplier sees only POs for their `(business_id, supplier_id)`.
+- Supplier sees only POs for their (business_id, supplier_id).
 - Supplier cannot see other suppliers' POs or any business analytics.
 - Supplier can acknowledge a PO and provide delivery updates.
 
@@ -480,50 +359,7 @@ As a supplier, I want to update my own contact profile.
 - Supplier updates are scoped to their own profile.
 - Sensitive fields (business scope) are not editable.
 
-## N. Customer portal
-
-### US-CUSTP-01 — View own orders
-
-As a customer, I want to view my own orders and invoices.
-
-- Customer sees only their own orders and invoices.
-- Customer can download invoices.
-
-### US-CUSTP-02 — View and redeem loyalty
-
-As a customer, I want to view and redeem my loyalty balance.
-
-- Balance and history are visible.
-- Redemption is validated server-side against program rules.
-- Customer cannot see other customers' data or business analytics.
-
-### US-CUSTP-03 — Manage own profile and notifications
-
-As a customer, I want to update my own profile and view notifications.
-
-- Profile updates are scoped to the customer's own record.
-- Notifications respect customer preferences.
-
-## O. AI assistant
-
-### US-AI-01 — Ask business questions
-
-As an authorized user, I want to ask the assistant business questions.
-
-- Assistant is tenant-scoped to the user's business.
-- Responses with business numbers cite the tool-call result.
-- Assistant cannot access another tenant's data.
-- Assistant cannot invoke non-allow-listed tools.
-
-### US-AI-02 — Enforce quotas and rate limits
-
-As the system, I want to enforce AI usage limits.
-
-- Per-tenant and per-user quotas are enforced.
-- Quota exhaustion returns a clear message with reset timing.
-- Prompt-injection attempts do not bypass tool-call allow-listing.
-
-## P. Cross-cutting stories
+## J. Cross-cutting stories
 
 ### US-SEC-01 — Prevent cross-tenant access
 
@@ -534,9 +370,9 @@ As a business user, I expect all records to be isolated.
 
 ### US-SEC-02 — Prevent portal cross-scope access
 
-As a portal user, I expect my access to be limited to my own supplier or customer scope.
+As a supplier portal user, I expect my access to be limited to my own supplier scope.
 
-- Portal requests cannot access other suppliers' or customers' records.
+- Portal requests cannot access other suppliers' records.
 - Portal requests cannot access business-member endpoints.
 - Revoked portal access fails immediately.
 
@@ -548,10 +384,9 @@ As a user, I want to switch light/dark appearance.
 - Theme preference persists according to the approved client preference policy.
 - Contrast and status meaning remain accessible in both themes.
 
-### US-UI-02 — Display currency context
+### US-UI-02 — Display payment state
 
-As a user, I want to see currency context on money values.
+As a user, I want payment state to reflect server-confirmed status only.
 
-- Foreign-currency amounts show currency code and FX rate.
-- Reporting-currency conversions are shown where relevant.
-- Payment state reflects server-confirmed status only.
+- Online payment UI shows only server-confirmed state.
+- Client-side "success" is never treated as payment confirmation.
