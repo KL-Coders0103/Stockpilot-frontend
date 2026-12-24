@@ -101,17 +101,14 @@ All portals are served by one React application with role-aware layouts and rout
 
 ## 6. Local development
 
-The repository contains independently buildable frontend/ and backend/ applications plus database/, docs/, deployment/ and a root docker-compose.yml.
+The standalone frontend repository is built directly at the repository root. Backend, database and deployment services remain separate repositories or workspaces.
 
-1. Install the pinned Node.js and Java versions selected by the team.
-2. Start PostgreSQL (Dockerized or local).
-3. Copy environment templates; never commit real secrets.
-4. Configure database connection, JWT secrets and provider sandbox credentials locally via .env (not committed).
-5. Run Flyway migrations through the backend startup/build workflow.
-6. Start the Spring Boot backend.
-7. Start the React frontend.
-8. Open Swagger UI at the configured backend documentation path.
-9. Point provider adapters at sandbox/test modes (payment, email).
+1. Install Node.js 24 LTS and pnpm 10.28.1.
+2. Copy `.env.example` to `.env.local` and set local environment values.
+3. Run `pnpm install`.
+4. Start the React frontend with `pnpm dev`.
+5. Start the Spring Boot backend separately on `http://localhost:8080`.
+6. Open Swagger UI at the configured backend documentation path.
 
 API base URL is `http://localhost:8080/api/v1`. Actual ports and commands are documented in the repository after they are finalized.
 

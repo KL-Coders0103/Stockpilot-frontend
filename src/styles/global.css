@@ -1,0 +1,101 @@
+:root {
+  --color-primary: #ff6a00;
+  --color-on-primary: #2a0e00;
+  --color-primary-hover: #a63a00;
+  --color-on-primary-hover: #ffe2c2;
+  --color-primary-active: #5a1f00;
+  --color-on-primary-active: #ffe2c2;
+  --color-secondary: #a63a00;
+  --color-background: #ffe2c2;
+  --color-surface: #fff8ef;
+  --color-muted-surface: #f8cfaa;
+  --color-sidebar: #2a0e00;
+  --color-border: #d9b999;
+  --color-text: #2a0e00;
+  --color-muted-text: #765847;
+  --color-success: #2f7d32;
+  --color-warning: #9a6700;
+  --color-error: #b42318;
+  --color-focus-ring: #5a1f00;
+  --color-disabled-surface: #e2c8ae;
+  --color-disabled-text: #5a1f00;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+  --shadow-md: 0 0.5rem 1.5rem rgb(42 14 0 / 10%);
+  --font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-lg: 1.25rem;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--color-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme='dark'] {
+  --color-primary: #ffb36b;
+  --color-on-primary: #2a0e00;
+  --color-primary-hover: #ffe2c2;
+  --color-on-primary-hover: #2a0e00;
+  --color-primary-active: #ff6a00;
+  --color-on-primary-active: #2a0e00;
+  --color-background: #2a0e00;
+  --color-surface: #5a1f00;
+  --color-muted-surface: #a63a00;
+  --color-sidebar: #160702;
+  --color-border: #a63a00;
+  --color-text: #ffe2c2;
+  --color-muted-text: #ffb36b;
+  --color-focus-ring: #ffb36b;
+  --color-disabled-surface: #4a2417;
+  --color-disabled-text: #ffe2c2;
+  --shadow-md: 0 0.5rem 1.5rem rgb(0 0 0 / 28%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--color-background);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}

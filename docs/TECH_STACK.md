@@ -41,12 +41,15 @@ Select compatible stable versions at project initialization.
 | Spring Boot | TBD | Backend lead |
 | Maven or Gradle | TBD | Backend lead |
 | Node.js | TBD | Frontend lead |
+| pnpm | TBD | Frontend lead |
 | React | TBD | Frontend lead |
 | TypeScript | TBD | Frontend lead |
 | PostgreSQL | TBD | Database owner |
 | Flyway | TBD | Backend lead |
 | Docker | TBD | DevOps owner |
 | Payment gateway SDKs | TBD | Backend lead |
+
+The frontend package manifest and lockfile pin versions for this implementation; those pins are not recorded here as team-approved selections.
 
 ## 3. Selection rationale
 

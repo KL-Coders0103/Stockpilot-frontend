@@ -1,0 +1,71 @@
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.sidebar {
+  min-height: 100vh;
+  padding: var(--space-6);
+  background: var(--color-sidebar);
+  color: #fff;
+}
+
+.brand {
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.content {
+  min-width: 0;
+}
+
+.header {
+  height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-weight: 700;
+}
+
+.themeButton {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.page {
+  min-height: calc(100vh - 4.5rem);
+  padding: var(--space-8);
+}
+
+@media (max-width: 720px) {
+  .shell {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding: var(--space-4);
+  }
+
+  .brand {
+    writing-mode: vertical-rl;
+  }
+
+  .header,
+  .page {
+    padding-inline: var(--space-4);
+  }
+}
